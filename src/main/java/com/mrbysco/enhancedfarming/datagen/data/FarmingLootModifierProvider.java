@@ -1,6 +1,5 @@
 package com.mrbysco.enhancedfarming.datagen.data;
 
-import com.mrbysco.enhancedfarming.EnhancedFarming;
 import com.mrbysco.enhancedfarming.lootmodifiers.GrassDropModifier;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -10,7 +9,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class FarmingLootModifierProvider extends GlobalLootModifierProvider {
 	public FarmingLootModifierProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, lookupProvider, EnhancedFarming.MOD_ID);
+		super(packOutput, lookupProvider);
 	}
 
 	@Override

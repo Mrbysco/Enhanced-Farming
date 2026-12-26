@@ -77,8 +77,8 @@ public class SpecialCustomFoodItem extends CustomFoodItem {
 		} else {
 			Consumable consumable = stack.get(DataComponents.CONSUMABLE);
 			if (consumable != null) {
-				level.playSound((Player) null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
-						consumable.sound(), SoundSource.NEUTRAL, 1.0F,
+				level.playSound((Player) null, livingEntity.blockPosition(),
+						consumable.sound().get(), SoundSource.NEUTRAL, 1.0F,
 						1.0F + (level.getRandom().nextFloat() - level.getRandom().nextFloat()) * 0.4F);
 				consumable.onConsume(level, livingEntity, stack);
 			}

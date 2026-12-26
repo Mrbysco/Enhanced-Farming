@@ -5,8 +5,8 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -33,7 +33,7 @@ public class CropStickBlock extends VegetationBlock {
 	).reduce((v1, v2) -> Shapes.join(v1, v2, BooleanOp.OR)).get();
 
 	public CropStickBlock(BlockBehaviour.Properties properties) {
-		super(properties.strength(0.5F).sound(SoundType.WOOD));
+		super(properties.strength(0.5F).sound(BlockSoundSets.WOOD));
 	}
 
 	@Override

@@ -8,7 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class FarmingLanguageProvider extends LanguageProvider {
 	public FarmingLanguageProvider(PackOutput packOutput) {
-		super(packOutput, EnhancedFarming.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

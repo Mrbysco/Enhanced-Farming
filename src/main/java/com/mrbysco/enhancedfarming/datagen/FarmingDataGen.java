@@ -39,11 +39,11 @@ public class FarmingDataGen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(FarmingLootModifierProvider::new);
-		event.createProvider(FarmingBlockTagProvider::new);
-		event.createProvider(FarmingItemTagProvider::new);
+		event.addProvider(FarmingLootModifierProvider::new);
+		event.addProvider(FarmingBlockTagProvider::new);
+		event.addProvider(FarmingItemTagProvider::new);
 
-		event.createProvider(FarmingLanguageProvider::new);
-		event.createProvider(FarmingModelProvider::new);
+		event.addProvider(FarmingLanguageProvider::new);
+		event.addProvider(FarmingModelProvider::new);
 	}
 }

@@ -30,9 +30,9 @@ import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -52,15 +52,15 @@ public class FarmingRegistry {
 	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITY_TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, EnhancedFarming.MOD_ID);
 
 	//Blocks
-	public static final DeferredBlock<GrowableSaplingBlock> APPLE_SAPLING = BLOCKS.registerBlock("apple_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.APPLE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> LEMON_SAPLING = BLOCKS.registerBlock("lemon_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.LEMON, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> ORANGE_SAPLING = BLOCKS.registerBlock("orange_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.ORANGE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> CHERRY_SAPLING = BLOCKS.registerBlock("cherry_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.CHERRY, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> PEAR_SAPLING = BLOCKS.registerBlock("pear_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.PEAR, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> BANANA_SAPLING = BLOCKS.registerBlock("banana_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.BANANA, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> AVOCADO_SAPLING = BLOCKS.registerBlock("avocado_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.AVOCADO, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> MANGO_SAPLING = BLOCKS.registerBlock("mango_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.MANGO, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
-	public static final DeferredBlock<GrowableSaplingBlock> OLIVE_SAPLING = BLOCKS.registerBlock("olive_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.OLIVE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_SAPLING).noCollision().randomTicks().instabreak().sound(SoundType.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> APPLE_SAPLING = BLOCKS.registerBlock("apple_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.APPLE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> LEMON_SAPLING = BLOCKS.registerBlock("lemon_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.LEMON, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> ORANGE_SAPLING = BLOCKS.registerBlock("orange_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.ORANGE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> CHERRY_SAPLING = BLOCKS.registerBlock("cherry_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.CHERRY, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> PEAR_SAPLING = BLOCKS.registerBlock("pear_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.PEAR, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> BANANA_SAPLING = BLOCKS.registerBlock("banana_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.BANANA, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> AVOCADO_SAPLING = BLOCKS.registerBlock("avocado_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.AVOCADO, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> MANGO_SAPLING = BLOCKS.registerBlock("mango_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.MANGO, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
+	public static final DeferredBlock<GrowableSaplingBlock> OLIVE_SAPLING = BLOCKS.registerBlock("olive_sapling", (properties) -> new GrowableSaplingBlock(FarmingTrees.OLIVE, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.ACACIA_SAPLING).noCollision().randomTicks().instabreak().sound(BlockSoundSets.GRASS));
 
 	public static final DeferredBlock<FruitLeavesBlock> APPLE_LEAVES = BLOCKS.registerBlock("apple_leaves", (properties) -> new FruitLeavesBlock(properties, () -> Items.APPLE), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES));
 	public static final DeferredBlock<FruitLeavesBlock> LEMON_LEAVES = BLOCKS.registerBlock("lemon_leaves", (properties) -> new FruitLeavesBlock(properties, FarmingRegistry.LEMON), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES));
@@ -89,12 +89,12 @@ public class FarmingRegistry {
 				() -> props.noCollision()
 						.randomTicks()
 						.instabreak()
-						.sound(SoundType.CROP)
+						.sound(BlockSoundSets.CROP)
 						.pushReaction(PushReaction.POPPED));
 	}
 
 	public static final DeferredBlock<CropStickBlock> CROP_STICK = registerCrop("crop_stick", CropStickBlock::new, BlockBehaviour.Properties.of());
-	public static final DeferredBlock<ScarecrowBlock> SCARECROW = BLOCKS.registerBlock("scarecrow", ScarecrowBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(SoundType.WOOL));
+	public static final DeferredBlock<ScarecrowBlock> SCARECROW = BLOCKS.registerBlock("scarecrow", ScarecrowBlock::new, () -> BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).sound(BlockSoundSets.WOOL));
 
 	//Items
 	public static final DeferredItem<CustomUtensilItem> POT = ITEMS.registerItem("pot", CustomUtensilItem::new, () -> new Item.Properties().stacksTo(1));

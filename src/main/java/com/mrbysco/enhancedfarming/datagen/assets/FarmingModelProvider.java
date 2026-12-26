@@ -37,7 +37,7 @@ public class FarmingModelProvider extends ModelProvider {
 			.extend().build();
 
 	public FarmingModelProvider(PackOutput output) {
-		super(output, EnhancedFarming.MOD_ID);
+		super(output);
 	}
 
 	@Override

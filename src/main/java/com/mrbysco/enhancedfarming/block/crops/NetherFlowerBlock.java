@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -36,7 +36,7 @@ public class NetherFlowerBlock extends VegetationBlock implements BonemealableBl
 	public static final IntegerProperty AGE = BlockStateProperties.AGE_5;
 
 	public NetherFlowerBlock(BlockBehaviour.Properties properties) {
-		super(properties.randomTicks().sound(SoundType.CROP));
+		super(properties.randomTicks().sound(BlockSoundSets.CROP));
 		this.registerDefaultState(this.stateDefinition.any().setValue(this.getAgeProperty(), Integer.valueOf(0)));
 	}
 

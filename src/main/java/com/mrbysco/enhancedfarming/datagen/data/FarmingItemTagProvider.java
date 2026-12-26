@@ -1,6 +1,5 @@
 package com.mrbysco.enhancedfarming.datagen.data;
 
-import com.mrbysco.enhancedfarming.EnhancedFarming;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
 import com.mrbysco.enhancedfarming.init.FarmingTags;
 import net.minecraft.core.HolderLookup;
@@ -21,7 +20,7 @@ import java.util.concurrent.CompletableFuture;
 public class FarmingItemTagProvider extends ItemTagsProvider {
 
 	public FarmingItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, EnhancedFarming.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	private final String VEGETABLES = "foods/vegetables";

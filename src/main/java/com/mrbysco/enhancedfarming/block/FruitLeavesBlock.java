@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
@@ -36,7 +36,7 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 	public final Supplier<? extends Item> itemSupplier;
 
 	public FruitLeavesBlock(BlockBehaviour.Properties properties, Supplier<? extends Item> itemSupplier) {
-		super(0.01F, properties.randomTicks().strength(0.2F).sound(SoundType.GRASS).noOcclusion()
+		super(0.01F, properties.randomTicks().strength(0.2F).sound(BlockSoundSets.GRASS).noOcclusion()
 				.isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).isViewBlocking(FruitLeavesBlock::never));
 		this.itemSupplier = itemSupplier;
 
@@ -53,12 +53,12 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 	}
 
 	@Override
-	public int getFlammability(BlockState state, BlockGetter blockGetter, BlockPos pos, Direction face) {
+	public int getBurnOdds(BlockState state, BlockGetter blockGetter, BlockPos pos, Direction face) {
 		return 60;
 	}
 
 	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter blockGetter, BlockPos pos, Direction face) {
+	public int getIgniteOdds(BlockState state, BlockGetter blockGetter, BlockPos pos, Direction face) {
 		return 30;
 	}
 
