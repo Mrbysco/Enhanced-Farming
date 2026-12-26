@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:salad/salad"
+        "recipes": "enhancedfarming:salad/salad"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

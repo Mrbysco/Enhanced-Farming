@@ -85,7 +85,7 @@
         }
       ],
       "name": "drops",
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "enhancedfarming:gameplay/rake_drops"

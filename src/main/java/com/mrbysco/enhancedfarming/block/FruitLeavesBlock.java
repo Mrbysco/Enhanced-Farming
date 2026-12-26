@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TintedParticleLeavesBlock;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition.Builder;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 
 import java.util.function.Supplier;
@@ -34,7 +36,8 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 	public final Supplier<? extends Item> itemSupplier;
 
 	public FruitLeavesBlock(BlockBehaviour.Properties properties, Supplier<? extends Item> itemSupplier) {
-		super(0.01F, properties.randomTicks().strength(0.2F).sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).isViewBlocking(Blocks::never));
+		super(0.01F, properties.randomTicks().strength(0.2F).sound(SoundType.GRASS).noOcclusion()
+				.isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(Blocks::never).isViewBlocking(FruitLeavesBlock::never));
 		this.itemSupplier = itemSupplier;
 
 		this.registerDefaultState(this.stateDefinition.any()
@@ -43,6 +46,10 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 				.setValue(WATERLOGGED, Boolean.valueOf(false))
 				.setValue(AGE, Integer.valueOf(3)));
 
+	}
+
+	private static boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos, AABB aabb) {
+		return false;
 	}
 
 	@Override
@@ -126,8 +133,8 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel serverLevel, RandomSource random, BlockPos pos, BlockState state) {
-		this.grow(serverLevel, pos, state, this.getBonemealAgeIncrease(serverLevel));
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+		this.grow(level, pos, state, this.getBonemealAgeIncrease(level));
 	}
 
 	public void grow(Level level, BlockPos pos, BlockState state, int increaseBy) {
@@ -141,12 +148,12 @@ public class FruitLeavesBlock extends TintedParticleLeavesBlock implements Bonem
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader blockGetter, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		return !isMaxAge(state);
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		return (double) level.getRandom().nextFloat() < 0.45D;
 	}
 

@@ -9,7 +9,6 @@ import com.mrbysco.enhancedfarming.init.FarmingConditions;
 import com.mrbysco.enhancedfarming.init.FarmingGLM;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
 import com.mrbysco.enhancedfarming.recipes.FarmingRecipes;
-import com.mrbysco.enhancedfarming.world.feature.FarmingFeatures;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -35,7 +34,7 @@ public class EnhancedFarming {
 	public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
 
 	public EnhancedFarming(IEventBus eventBus, ModContainer container, Dist dist) {
-		container.registerConfig(ModConfig.Type.COMMON, FarmingConfig.commonSpec);
+		container.registerConfig(ModConfig.Type.LOCAL, FarmingConfig.commonSpec);
 		eventBus.register(FarmingConfig.class);
 
 		eventBus.addListener(this::buildTabContents);
@@ -44,7 +43,6 @@ public class EnhancedFarming {
 		FarmingRegistry.ITEMS.register(eventBus);
 		FarmingRegistry.BLOCK_ENTITY_TYPES.register(eventBus);
 		FarmingRegistry.CREATIVE_MODE_TABS.register(eventBus);
-		FarmingFeatures.FEATURES.register(eventBus);
 		FarmingRecipes.RECIPE_TYPES.register(eventBus);
 		FarmingRecipes.RECIPE_SERIALIZERS.register(eventBus);
 		FarmingGLM.GLM.register(eventBus);

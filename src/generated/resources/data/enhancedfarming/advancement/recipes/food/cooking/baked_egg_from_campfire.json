@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cooking/baked_egg_from_campfire"
+        "recipes": "enhancedfarming:cooking/baked_egg_from_campfire"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -3,7 +3,6 @@ package com.mrbysco.enhancedfarming.world.feature;
 import com.google.common.collect.ImmutableList;
 import com.mrbysco.enhancedfarming.EnhancedFarming;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -12,7 +11,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
@@ -41,37 +40,37 @@ public class FarmingVegetationPlacements {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, APPLE, holdergetter.getOrThrow(FarmingVegetation.APPLE_FRUIT_VEGETATION),
+		PlacementUtils.register(context, APPLE, configuredFeatures.getOrThrow(FarmingVegetation.APPLE_FRUIT_VEGETATION),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.APPLE_SAPLING.get()));
 
-		PlacementUtils.register(context, LEMON, holdergetter.getOrThrow(FarmingVegetation.LEMON_FRUIT_VEGETATION),
+		PlacementUtils.register(context, LEMON, configuredFeatures.getOrThrow(FarmingVegetation.LEMON_FRUIT_VEGETATION),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.LEMON_SAPLING.get()));
 
-		PlacementUtils.register(context, ORANGE, holdergetter.getOrThrow(FarmingVegetation.ORANGE_FRUIT_VEGETATION),
+		PlacementUtils.register(context, ORANGE, configuredFeatures.getOrThrow(FarmingVegetation.ORANGE_FRUIT_VEGETATION),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.ORANGE_SAPLING.get()));
 
-		PlacementUtils.register(context, CHERRY, holdergetter.getOrThrow(FarmingVegetation.CHERRY_FRUIT_VEGETATION),
+		PlacementUtils.register(context, CHERRY, configuredFeatures.getOrThrow(FarmingVegetation.CHERRY_FRUIT_VEGETATION),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.CHERRY_SAPLING.get()));
 
-		PlacementUtils.register(context, PEAR, holdergetter.getOrThrow(FarmingVegetation.PEAR_FRUIT_VEGETATION),
+		PlacementUtils.register(context, PEAR, configuredFeatures.getOrThrow(FarmingVegetation.PEAR_FRUIT_VEGETATION),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.PEAR_SAPLING.get()));
 
-		PlacementUtils.register(context, AVOCADO, holdergetter.getOrThrow(FarmingFeatureConfigs.AVOCADO),
+		PlacementUtils.register(context, AVOCADO, configuredFeatures.getOrThrow(FarmingFeatureConfigs.AVOCADO),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.AVOCADO_SAPLING.get()));
 
-		PlacementUtils.register(context, MANGO, holdergetter.getOrThrow(FarmingFeatureConfigs.MANGO),
+		PlacementUtils.register(context, MANGO, configuredFeatures.getOrThrow(FarmingFeatureConfigs.MANGO),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.MANGO_SAPLING.get()));
 
-		PlacementUtils.register(context, BANANA, holdergetter.getOrThrow(FarmingFeatureConfigs.BANANA),
+		PlacementUtils.register(context, BANANA, configuredFeatures.getOrThrow(FarmingFeatureConfigs.BANANA),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.BANANA_SAPLING.get()));
 
-		PlacementUtils.register(context, OLIVE, holdergetter.getOrThrow(FarmingFeatureConfigs.OLIVE),
+		PlacementUtils.register(context, OLIVE, configuredFeatures.getOrThrow(FarmingFeatureConfigs.OLIVE),
 				fruitTreePlacement(4, PlacementUtils.countExtra(6, 0.1F, 1), FarmingRegistry.OLIVE_SAPLING.get()));
 
 		List<PlacementModifier> list = List.of(CountPlacement.of(UniformInt.of(0, 5)), InSquarePlacement.spread(), PlacementUtils.RANGE_4_4, BiomeFilter.biome());
-		PlacementUtils.register(context, PATCH_NETHER_FLOWER, holdergetter.getOrThrow(FarmingFeatureConfigs.PATCH_NETHER_FLOWER),
+		PlacementUtils.register(context, PATCH_NETHER_FLOWER, configuredFeatures.getOrThrow(FarmingFeatureConfigs.PATCH_NETHER_FLOWER),
 				list);
 	}
 
@@ -82,7 +81,7 @@ public class FarmingVegetationPlacements {
 
 	private static List<PlacementModifier> fruitTreePlacement(int rarity, PlacementModifier modifier, Block block) {
 		return treePlacementBase(modifier).add(RarityFilter.onAverageOnceEvery(rarity))
-				.add(BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(block.defaultBlockState(), BlockPos.ZERO)))
+				.add(BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(block)))
 				.add(CountPlacement.of(1)).build();
 	}
 }

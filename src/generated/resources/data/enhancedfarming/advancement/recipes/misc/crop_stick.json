@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:crop_stick"
+        "recipes": "enhancedfarming:crop_stick"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

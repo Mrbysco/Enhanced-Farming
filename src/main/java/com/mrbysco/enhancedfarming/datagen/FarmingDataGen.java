@@ -1,11 +1,9 @@
 package com.mrbysco.enhancedfarming.datagen;
 
-import com.mrbysco.enhancedfarming.EnhancedFarming;
 import com.mrbysco.enhancedfarming.datagen.assets.FarmingLanguageProvider;
 import com.mrbysco.enhancedfarming.datagen.assets.FarmingModelProvider;
 import com.mrbysco.enhancedfarming.datagen.data.FarmingBiomeModifiers;
 import com.mrbysco.enhancedfarming.datagen.data.FarmingBlockTagProvider;
-import com.mrbysco.enhancedfarming.datagen.data.FarmingDataMapProvider;
 import com.mrbysco.enhancedfarming.datagen.data.FarmingItemTagProvider;
 import com.mrbysco.enhancedfarming.datagen.data.FarmingLootModifierProvider;
 import com.mrbysco.enhancedfarming.datagen.data.FarmingLootProvider;
@@ -14,65 +12,38 @@ import com.mrbysco.enhancedfarming.world.feature.FarmingFeatureConfigs;
 import com.mrbysco.enhancedfarming.world.feature.FarmingTreePlacements;
 import com.mrbysco.enhancedfarming.world.feature.FarmingVegetation;
 import com.mrbysco.enhancedfarming.world.feature.FarmingVegetationPlacements;
-import net.minecraft.core.Cloner;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber
 public class FarmingDataGen {
+	@SubscribeEvent
+	static void onGatherRegistries(GatherDataRegistryEntriesEvent event) {
+		event.lootTable(
+				new LootTableProvider.SubProviderEntry(FarmingLootProvider.FarmingBlocks::new, LootContextParamSets.BLOCK),
+				new LootTableProvider.SubProviderEntry(FarmingLootProvider.FarmingRakeDrops::new, LootContextParamSets.GIFT)
+		);
+		event.recipe(FarmingRecipeProvider::new);
+		event.add(Registries.FEATURE, FarmingFeatureConfigs::bootstrap);
+		event.add(Registries.FEATURE, FarmingVegetation::bootstrap);
+		event.add(Registries.PLACED_FEATURE, FarmingTreePlacements::bootstrap);
+		event.add(Registries.PLACED_FEATURE, FarmingVegetationPlacements::bootstrap);
+		event.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, FarmingBiomeModifiers::bootstrap);
+	}
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		DataGenerator generator = event.getGenerator();
-		PackOutput packOutput = generator.getPackOutput();
-		CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+		event.createProvider(FarmingLootModifierProvider::new);
+		event.createProvider(FarmingBlockTagProvider::new);
+		event.createProvider(FarmingItemTagProvider::new);
 
-		generator.addProvider(true, new FarmingLootProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new FarmingLootModifierProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new FarmingRecipeProvider.Runner(packOutput, lookupProvider));
-		generator.addProvider(true, new FarmingBlockTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new FarmingItemTagProvider(packOutput, lookupProvider));
-		generator.addProvider(true, new FarmingDataMapProvider(packOutput, lookupProvider));
-
-		generator.addProvider(true, new DatapackBuiltinEntriesProvider(
-				packOutput, CompletableFuture.supplyAsync(FarmingDataGen::getProvider), Set.of(EnhancedFarming.MOD_ID)));
-
-
-		generator.addProvider(true, new FarmingLanguageProvider(packOutput));
-		generator.addProvider(true, new FarmingModelProvider(packOutput));
-	}
-
-	private static RegistrySetBuilder.PatchedRegistries getProvider() {
-		final RegistrySetBuilder registryBuilder = new RegistrySetBuilder();
-		registryBuilder.add(Registries.CONFIGURED_FEATURE, (context) -> {
-			FarmingFeatureConfigs.bootstrap(context);
-			FarmingVegetation.bootstrap(context);
-		});
-		registryBuilder.add(Registries.PLACED_FEATURE, (context) -> {
-			FarmingTreePlacements.bootstrap(context);
-			FarmingVegetationPlacements.bootstrap(context);
-		});
-		registryBuilder.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, FarmingBiomeModifiers::bootstrap);
-		// We need the BIOME registry to be present, so we can use a biome tag, doesn't matter that it's empty
-		registryBuilder.add(Registries.BIOME, context -> {
-		});
-		RegistryAccess.Frozen regAccess = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
-		Cloner.Factory cloner$factory = new Cloner.Factory();
-		net.neoforged.neoforge.registries.DataPackRegistriesHooks.getDataPackRegistriesWithDimensions().forEach(p_311524_ -> p_311524_.runWithArguments(cloner$factory::addCodec));
-		return registryBuilder.buildPatch(regAccess, VanillaRegistries.createLookup(), cloner$factory);
+		event.createProvider(FarmingLanguageProvider::new);
+		event.createProvider(FarmingModelProvider::new);
 	}
 }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cold_chocolate_bottle"
+        "recipes": "enhancedfarming:cold_chocolate_bottle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

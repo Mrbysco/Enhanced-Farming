@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:fries"
+        "recipes": "enhancedfarming:fries"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:guacamole"
+        "recipes": "enhancedfarming:guacamole"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

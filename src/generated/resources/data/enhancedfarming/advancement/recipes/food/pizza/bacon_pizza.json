@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:pizza/bacon_pizza"
+        "recipes": "enhancedfarming:pizza/bacon_pizza"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

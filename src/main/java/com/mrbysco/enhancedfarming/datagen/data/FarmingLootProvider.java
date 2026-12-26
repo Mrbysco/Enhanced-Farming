@@ -8,19 +8,11 @@ import com.mrbysco.enhancedfarming.block.crops.SixAgeCropBlock;
 import com.mrbysco.enhancedfarming.init.FarmingLootTables;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.WritableRegistry;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.util.ProblemReporter;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
@@ -28,38 +20,27 @@ import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.ValidationContextSource;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
-import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CompletableFuture;
-import java.util.function.BiConsumer;
 
-public class FarmingLootProvider extends LootTableProvider {
-	public FarmingLootProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(packOutput, Set.of(), List.of(
-				new SubProviderEntry(FarmingBlocks::new, LootContextParamSets.BLOCK),
-				new SubProviderEntry(FarmingRakeDrops::new, LootContextParamSets.GIFT)
-		), lookupProvider);
-	}
+public class FarmingLootProvider {
 
-	private static class FarmingBlocks extends BlockLootSubProvider {
+	public static class FarmingBlocks extends BlockLootSubProvider {
 
 		private final float[] NORMAL_LEAVES_SAPLING_CHANCES = new float[]{0.05F, 0.0625F, 0.083333336F, 0.1F};
 		private final float[] JUNGLE_LEAVES_SAPLING_CHANGES = new float[]{0.025F, 0.027777778F, 0.03125F, 0.041666668F, 0.1F};
 		private static final float[] NORMAL_LEAVES_STICK_CHANCES = new float[]{0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F};
 
-		protected FarmingBlocks(HolderLookup.Provider provider) {
-			super(Set.of(), FeatureFlags.REGISTRY.allFlags(), provider);
+		public FarmingBlocks(Context context) {
+			super(Set.of(), FeatureFlags.REGISTRY.allFlags(), context);
 		}
 
 		@Override
@@ -85,10 +66,12 @@ public class FarmingLootProvider extends LootTableProvider {
 			this.add(FarmingRegistry.MANGO_LEAVES.get(), (block) -> createLeavesDrops(FarmingRegistry.MANGO_LEAVES.get(), FarmingRegistry.MANGO_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 			this.add(FarmingRegistry.OLIVE_LEAVES.get(), (block) -> createLeavesDrops(FarmingRegistry.OLIVE_LEAVES.get(), FarmingRegistry.OLIVE_SAPLING.get(), NORMAL_LEAVES_SAPLING_CHANCES));
 
-			this.add(FarmingRegistry.CROP_STICK.get(), (block) -> createSilkTouchDispatchTable(block, applyExplosionCondition(block, LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ConstantValue.exactly(3))))));
+			this.add(FarmingRegistry.CROP_STICK.get(), (block) -> createSilkTouchDispatchTable(block, applyExplosionCondition(block, LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(3))))));
 
 			this.add(FarmingRegistry.MINT_CROP.get(), (block) -> createCropDrops(FarmingRegistry.MINT_CROP.get(), FarmingRegistry.MINT.get(), FarmingRegistry.MINT_SEEDS.get(), cropConditionBuilder((CropBlock) FarmingRegistry.MINT_CROP.get(), FiveAgeCropBlock.AGE)));
-			LootItemCondition.Builder netherBuilder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(FarmingRegistry.NETHER_FLOWER_CROP.get()).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(NetherFlowerBlock.AGE, 5));
+			LootItemCondition.Builder netherBuilder = MatchBlock.blockMatches(
+					this.blocks, FarmingRegistry.NETHER_FLOWER_CROP.get(), StatePropertiesPredicate.Builder.properties().hasProperty(NetherFlowerBlock.AGE, 5)
+			);
 			this.add(FarmingRegistry.NETHER_FLOWER_CROP.get(), (block) -> createCropDrops(FarmingRegistry.NETHER_FLOWER_CROP.get(), Items.BLAZE_ROD, FarmingRegistry.NETHER_FLOWER_SEEDS.get(), netherBuilder));
 			this.add(FarmingRegistry.TOMATO_CROP.get(), (block) -> createCropDrops(FarmingRegistry.TOMATO_CROP.get(), FarmingRegistry.TOMATO.get(), FarmingRegistry.TOMATO_SEEDS.get(), cropConditionBuilder((CropBlock) FarmingRegistry.TOMATO_CROP.get(), SixAgeCropBlock.AGE)));
 			this.add(FarmingRegistry.CUCUMBER_CROP.get(), (block) -> createCropDrops(FarmingRegistry.CUCUMBER_CROP.get(), FarmingRegistry.CUCUMBER.get(), FarmingRegistry.CUCUMBER_SEEDS.get(), cropConditionBuilder((CropBlock) FarmingRegistry.CUCUMBER_CROP.get(), FiveAgeCropBlock.AGE)));
@@ -113,36 +96,36 @@ public class FarmingLootProvider extends LootTableProvider {
 
 		public LootTable.Builder createSingleItemTable(ItemLike itemLike) {
 			return LootTable.lootTable().withPool(this.applyExplosionCondition(itemLike, LootPool.lootPool().name("main")
-					.setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(itemLike))));
+					.setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(itemLike))));
 		}
 
 		protected LootTable.Builder createCropDrops(Block crop, Item cropItem, Item seeds, LootItemCondition.Builder builder) {
-			HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 			return this.applyExplosionDecay(crop, LootTable.lootTable()
 					.withPool(LootPool.lootPool().name("crop")
 							.add(LootItem.lootTableItem(cropItem).when(builder).otherwise(LootItem.lootTableItem(seeds))))
 					.withPool(LootPool.lootPool().name("seeds").when(builder)
 							.add(LootItem.lootTableItem(seeds)
-									.apply(ApplyBonusCount.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
+									.apply(ApplyBonusCount.addBonusBinomialDistributionCount(enchantments.getOrThrow(Enchantments.FORTUNE), 0.5714286F, 3)))));
 		}
 
 		protected LootTable.Builder createLeavesDrops(Block leaves, Block sapling, float... chances) {
-			HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 			return this.createSilkTouchOrShearsDispatchTable(leaves, this.applyExplosionCondition(leaves, LootItem.lootTableItem(sapling))
-							.when(BonusLevelTableCondition.bonusLevelFlatChance(registrylookup.getOrThrow(Enchantments.FORTUNE), chances)))
-					.withPool(LootPool.lootPool().name("sticks").setRolls(ConstantValue.exactly(1.0F))
+							.when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), chances)))
+					.withPool(LootPool.lootPool().name("sticks").setRolls(ContextIntProviders.exactly(1))
 							.when(this.doesNotHaveShearsOrSilkTouch())
 							.add(this.applyExplosionDecay(leaves, LootItem.lootTableItem(Items.STICK)
-											.apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F))))
-									.when(BonusLevelTableCondition.bonusLevelFlatChance(registrylookup.getOrThrow(Enchantments.FORTUNE), NORMAL_LEAVES_STICK_CHANCES))));
+											.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
+									.when(BonusLevelTableCondition.bonusLevelFlatChance(enchantments.getOrThrow(Enchantments.FORTUNE), NORMAL_LEAVES_STICK_CHANCES))));
 		}
 
 		private LootItemCondition.Builder doesNotHaveShearsOrSilkTouch() {
-			return hasShears().or(this.hasSilkTouch()).invert();
+			return new AnyOfCondition.Builder().or(this.hasShears()).or(this.hasSilkTouch()).invert();
 		}
 
 		public LootItemCondition.Builder cropConditionBuilder(CropBlock block, IntegerProperty ageProperty) {
-			return LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, block.getMaxAge()));
+			return MatchBlock.blockMatches(
+					this.blocks, block, StatePropertiesPredicate.Builder.properties().hasProperty(ageProperty, block.getMaxAge())
+			);
 		}
 
 		@Override
@@ -152,15 +135,18 @@ public class FarmingLootProvider extends LootTableProvider {
 	}
 
 
-	private static class FarmingRakeDrops implements LootTableSubProvider {
-		protected FarmingRakeDrops(HolderLookup.Provider provider) {
+	public static class FarmingRakeDrops implements LootTableSubProvider {
+		private final LootTableSubProvider.Context output;
+
+		public FarmingRakeDrops(LootTableSubProvider.Context output) {
+			this.output = output;
 		}
 
 		@Override
-		public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> consumer) {
-			consumer.accept(FarmingLootTables.GAMEPLAY_RAKE_DROPS,
+		public void run() {
+			this.output.accept(FarmingLootTables.GAMEPLAY_RAKE_DROPS,
 					LootTable.lootTable()
-							.withPool(LootPool.lootPool().name("drops").setRolls(ConstantValue.exactly(1.0F))
+							.withPool(LootPool.lootPool().name("drops").setRolls(ContextIntProviders.exactly(1))
 									.add(LootItem.lootTableItem(FarmingRegistry.APPLE_SAPLING.get()))
 									.add(LootItem.lootTableItem(FarmingRegistry.LEMON_SAPLING.get()))
 									.add(LootItem.lootTableItem(FarmingRegistry.ORANGE_SAPLING.get()))
@@ -183,10 +169,5 @@ public class FarmingLootProvider extends LootTableProvider {
 									.add(LootItem.lootTableItem(FarmingRegistry.LETTUCE_SEEDS.get()))
 							));
 		}
-	}
-
-	@Override
-	protected void validate(WritableRegistry<LootTable> tables, ValidationContextSource validationContext, ProblemReporter.Collector problems) {
-		super.validate(tables, validationContext, problems);
 	}
 }

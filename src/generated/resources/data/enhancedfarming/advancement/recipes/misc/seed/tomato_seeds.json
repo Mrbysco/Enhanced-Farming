@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:seed/tomato_seeds"
+        "recipes": "enhancedfarming:seed/tomato_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

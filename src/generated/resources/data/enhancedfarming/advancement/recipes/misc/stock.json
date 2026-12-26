@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:stock"
+        "recipes": "enhancedfarming:stock"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

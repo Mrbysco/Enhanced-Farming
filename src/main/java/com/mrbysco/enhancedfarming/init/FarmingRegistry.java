@@ -29,18 +29,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BushBlock;
-import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -93,7 +90,7 @@ public class FarmingRegistry {
 						.randomTicks()
 						.instabreak()
 						.sound(SoundType.CROP)
-						.pushReaction(PushReaction.DESTROY));
+						.pushReaction(PushReaction.POPPED));
 	}
 
 	public static final DeferredBlock<CropStickBlock> CROP_STICK = registerCrop("crop_stick", CropStickBlock::new, BlockBehaviour.Properties.of());
@@ -104,20 +101,20 @@ public class FarmingRegistry {
 	public static final DeferredItem<CustomUtensilItem> CUTTING_BOARD = ITEMS.registerItem("cutting_board", CustomUtensilItem::new, () -> new Item.Properties().stacksTo(1));
 	public static final DeferredItem<CustomUtensilItem> MORTAR_AND_PESTLE = ITEMS.registerItem("mortar_and_pestle", CustomUtensilItem::new, () -> new Item.Properties().stacksTo(1));
 
-	public static final DeferredItem<CustomFoodItem> AUBERGINE = ITEMS.registerItem("aubergine", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.AUBERGINE), 32));
-	public static final DeferredItem<CustomFoodItem> AVOCADO = ITEMS.registerItem("avocado", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.AVOCADO), 32));
-	public static final DeferredItem<CustomFoodItem> BANANA = ITEMS.registerItem("banana", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.BANANA), 32));
-	public static final DeferredItem<CustomFoodItem> CHERRY = ITEMS.registerItem("cherry", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.CHERRY), 32));
-	public static final DeferredItem<CustomFoodItem> CUCUMBER = ITEMS.registerItem("cucumber", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.CUCUMBER), 32));
-	public static final DeferredItem<CustomFoodItem> GRAPES = ITEMS.registerItem("grapes", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.GRAPES), 32));
-	public static final DeferredItem<CustomFoodItem> LEMON = ITEMS.registerItem("lemon", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.LEMON), 32));
-	public static final DeferredItem<CustomFoodItem> MANGO = ITEMS.registerItem("mango", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.MANGO), 32));
-	public static final DeferredItem<Item> MINT = ITEMS.registerSimpleItem("mint");
-	public static final DeferredItem<CustomFoodItem> OLIVE = ITEMS.registerItem("olive", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.OLIVE), 32));
-	public static final DeferredItem<CustomFoodItem> ORANGE = ITEMS.registerItem("orange", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.ORANGE), 32));
-	public static final DeferredItem<CustomFoodItem> PEAR = ITEMS.registerItem("pear", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.PEAR), 32));
-	public static final DeferredItem<CustomFoodItem> PINEAPPLE = ITEMS.registerItem("pineapple", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.PINEAPPLE), 32));
-	public static final DeferredItem<CustomFoodItem> TOMATO = ITEMS.registerItem("tomato", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.TOMATO), 32));
+	public static final DeferredItem<CustomFoodItem> AUBERGINE = ITEMS.registerItem("aubergine", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.AUBERGINE).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> AVOCADO = ITEMS.registerItem("avocado", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.AVOCADO).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> BANANA = ITEMS.registerItem("banana", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.BANANA).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> CHERRY = ITEMS.registerItem("cherry", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.CHERRY).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> CUCUMBER = ITEMS.registerItem("cucumber", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.CUCUMBER).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> GRAPES = ITEMS.registerItem("grapes", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.GRAPES).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> LEMON = ITEMS.registerItem("lemon", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.LEMON).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> MANGO = ITEMS.registerItem("mango", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.MANGO).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<Item> MINT = ITEMS.registerSimpleItem("mint", properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<CustomFoodItem> OLIVE = ITEMS.registerItem("olive", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.OLIVE).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> ORANGE = ITEMS.registerItem("orange", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.ORANGE).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> PEAR = ITEMS.registerItem("pear", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.PEAR).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> PINEAPPLE = ITEMS.registerItem("pineapple", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.PINEAPPLE).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
+	public static final DeferredItem<CustomFoodItem> TOMATO = ITEMS.registerItem("tomato", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.TOMATO).compostable(ContextIntProviders.COMPOSTABLE_LOW), 32));
 
 	public static final DeferredItem<CustomFoodItem> CORN = ITEMS.registerItem("corn", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.CORN), 32));
 	public static final DeferredItem<CustomFoodItem> GARLIC = ITEMS.registerItem("garlic", (properties) -> new CustomFoodItem(properties.food(FarmingFoods.GARLIC), 32));
@@ -248,15 +245,15 @@ public class FarmingRegistry {
 	public static final DeferredItem<BlockItem> MANGO_SAPLING_ITEM = ITEMS.registerSimpleBlockItem("mango_sapling", FarmingRegistry.MANGO_SAPLING);
 	public static final DeferredItem<BlockItem> OLIVE_SAPLING_ITEM = ITEMS.registerSimpleBlockItem("olive_sapling", FarmingRegistry.OLIVE_SAPLING);
 
-	public static final DeferredItem<BlockItem> APPLE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("apple_leaves", FarmingRegistry.APPLE_LEAVES);
-	public static final DeferredItem<BlockItem> LEMON_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("lemon_leaves", FarmingRegistry.LEMON_LEAVES);
-	public static final DeferredItem<BlockItem> ORANGE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("orange_leaves", FarmingRegistry.ORANGE_LEAVES);
-	public static final DeferredItem<BlockItem> CHERRY_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("cherry_leaves", FarmingRegistry.CHERRY_LEAVES);
-	public static final DeferredItem<BlockItem> PEAR_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("pear_leaves", FarmingRegistry.PEAR_LEAVES);
-	public static final DeferredItem<BlockItem> BANANA_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("banana_leaves", FarmingRegistry.BANANA_LEAVES);
-	public static final DeferredItem<BlockItem> AVOCADO_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("avocado_leaves", FarmingRegistry.AVOCADO_LEAVES);
-	public static final DeferredItem<BlockItem> MANGO_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("mango_leaves", FarmingRegistry.MANGO_LEAVES);
-	public static final DeferredItem<BlockItem> OLIVE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("olive_leaves", FarmingRegistry.OLIVE_LEAVES);
+	public static final DeferredItem<BlockItem> APPLE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("apple_leaves", FarmingRegistry.APPLE_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> LEMON_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("lemon_leaves", FarmingRegistry.LEMON_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> ORANGE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("orange_leaves", FarmingRegistry.ORANGE_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> CHERRY_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("cherry_leaves", FarmingRegistry.CHERRY_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> PEAR_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("pear_leaves", FarmingRegistry.PEAR_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> BANANA_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("banana_leaves", FarmingRegistry.BANANA_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> AVOCADO_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("avocado_leaves", FarmingRegistry.AVOCADO_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> MANGO_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("mango_leaves", FarmingRegistry.MANGO_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
+	public static final DeferredItem<BlockItem> OLIVE_LEAVES_ITEM = ITEMS.registerSimpleBlockItem("olive_leaves", FarmingRegistry.OLIVE_LEAVES, properties -> properties.compostable(ContextIntProviders.COMPOSTABLE_LOW));
 
 	public static final DeferredItem<BlockItem> CROP_STICK_ITEM = ITEMS.registerSimpleBlockItem("crop_stick", FarmingRegistry.CROP_STICK);
 	public static final DeferredItem<BlockItem> SCARECROW_ITEM = ITEMS.registerSimpleBlockItem("scarecrow", FarmingRegistry.SCARECROW);

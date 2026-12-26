@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:pie/bacon_and_egg_pie"
+        "recipes": "enhancedfarming:pie/bacon_and_egg_pie"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

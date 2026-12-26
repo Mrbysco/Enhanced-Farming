@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:piston/olive_oil"
+        "recipes": "enhancedfarming:piston/olive_oil"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

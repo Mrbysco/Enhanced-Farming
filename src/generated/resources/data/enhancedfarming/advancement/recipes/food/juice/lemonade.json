@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:juice/lemonade"
+        "recipes": "enhancedfarming:juice/lemonade"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

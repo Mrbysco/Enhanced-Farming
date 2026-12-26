@@ -1,6 +1,5 @@
 package com.mrbysco.enhancedfarming.block.crops;
 
-import com.mojang.serialization.MapCodec;
 import com.mrbysco.enhancedfarming.config.FarmingConfig;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
 import net.minecraft.core.BlockPos;
@@ -14,6 +13,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.VegetationBlock;
@@ -26,7 +26,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class NetherFlowerBlock extends VegetationBlock implements BonemealableBlock {
-	public static final MapCodec<NetherFlowerBlock> CODEC = simpleCodec(NetherFlowerBlock::new);
 	private static final VoxelShape[] SHAPE_BY_AGE = new VoxelShape[]{
 			Block.box(0.0D, 0.0D, 0.0D, 16.0D, 2.0D, 16.0D),
 			Block.box(0.0D, 0.0D, 0.0D, 16.0D, 3.0D, 16.0D),
@@ -39,11 +38,6 @@ public class NetherFlowerBlock extends VegetationBlock implements BonemealableBl
 	public NetherFlowerBlock(BlockBehaviour.Properties properties) {
 		super(properties.randomTicks().sound(SoundType.CROP));
 		this.registerDefaultState(this.stateDefinition.any().setValue(this.getAgeProperty(), Integer.valueOf(0)));
-	}
-
-	@Override
-	protected MapCodec<NetherFlowerBlock> codec() {
-		return CODEC;
 	}
 
 	@Override
@@ -98,7 +92,7 @@ public class NetherFlowerBlock extends VegetationBlock implements BonemealableBl
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level level, RandomSource rand, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		if (FarmingConfig.COMMON.bonemealGrow.get()) {
 			return getAge(state) < getMaxAge();
 		} else {
@@ -111,26 +105,26 @@ public class NetherFlowerBlock extends VegetationBlock implements BonemealableBl
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader blockGetter, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		return !this.isMaxAge(state);
 	}
 
 	@Override
-	public void performBonemeal(ServerLevel serverLevel, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		int i;
 		int j = this.getMaxAge();
 
 		if (FarmingConfig.COMMON.instantGrow.get()) {
 			i = getMaxAge();
 		} else {
-			i = this.getAge(state) + this.getBonemealAgeIncrease(serverLevel);
+			i = this.getAge(state) + this.getBonemealAgeIncrease(level);
 		}
 
 		if (i > j) {
 			i = j;
 		}
 
-		serverLevel.setBlock(pos, this.getStateForAge(i), 2);
+		level.setBlock(pos, this.getStateForAge(i), 2);
 	}
 
 	@Override

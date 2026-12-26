@@ -5,17 +5,14 @@ import com.mrbysco.enhancedfarming.datagen.data.recipe.PistonRecipeBuilder;
 import com.mrbysco.enhancedfarming.init.FarmingRegistry;
 import com.mrbysco.enhancedfarming.init.conditions.CropToSeedCondition;
 import com.mrbysco.enhancedfarming.init.conditions.RakeEnabledCondition;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.core.HolderSet;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -24,6 +21,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
@@ -32,11 +30,10 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 
 public class FarmingRecipeProvider extends RecipeProvider {
-	public FarmingRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-		super(provider, recipeOutput);
+	public FarmingRecipeProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+		super(recipeOutput, advancementOutput);
 	}
 
 	private static final TagKey<Item> FLOUR_TAG = createCTag("flour/wheat");
@@ -447,7 +444,7 @@ public class FarmingRecipeProvider extends RecipeProvider {
 
 		//Rake
 		generateRake(FarmingRegistry.WOODEN_RAKE, ItemTags.PLANKS);
-		generateRake(FarmingRegistry.STONE_RAKE, Tags.Items.COBBLESTONES);
+		generateRake(FarmingRegistry.STONE_RAKE, Tags.BlockItems.COBBLESTONES.item());
 		generateRake(FarmingRegistry.IRON_RAKE, Tags.Items.INGOTS_IRON);
 		generateRake(FarmingRegistry.GOLD_RAKE, Tags.Items.INGOTS_GOLD);
 		generateRake(FarmingRegistry.DIAMOND_RAKE, Tags.Items.GEMS_DIAMOND);
@@ -457,9 +454,9 @@ public class FarmingRecipeProvider extends RecipeProvider {
 				.pattern("ISI")
 				.pattern(" I ")
 				.define('I', Tags.Items.INGOTS_IRON)
-				.define('S', Tags.Items.STONES)
+				.define('S', Tags.BlockItems.STONES.item())
 				.unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
-				.unlockedBy("has_stone", has(Tags.Items.STONES))
+				.unlockedBy("has_stone", has(Tags.BlockItems.STONES.item()))
 				.save(output);
 		shaped(RecipeCategory.TOOLS, FarmingRegistry.CUTTING_BOARD.get())
 				.pattern(" I ")
@@ -475,9 +472,9 @@ public class FarmingRecipeProvider extends RecipeProvider {
 				.pattern(" S")
 				.pattern("B ")
 				.define('S', Tags.Items.INGOTS_IRON)
-				.define('B', Tags.Items.STONES)
+				.define('B', Tags.BlockItems.STONES.item())
 				.unlockedBy("has_stick", has(Tags.Items.INGOTS_IRON))
-				.unlockedBy("has_stone", has(Tags.Items.STONES))
+				.unlockedBy("has_stone", has(Tags.BlockItems.STONES.item()))
 				.save(output);
 
 		//Misc
@@ -505,7 +502,7 @@ public class FarmingRecipeProvider extends RecipeProvider {
 
 		//Olive Oil
 		TagKey<Item> oliveTag = createTag("foods/vegetables/olive");
-		new PistonRecipeBuilder(FarmingRegistry.OLIVE_OIL.get(), 1, Ingredient.of(tagSet(oliveTag)))
+		new PistonRecipeBuilder(FarmingRegistry.OLIVE_OIL.get(), 1, tag(oliveTag))
 				.unlockedBy("has_olive", has(FarmingRegistry.OLIVE.get()))
 				.save(output, FarmingRegistry.OLIVE_OIL.getId().withPrefix("piston/").toString());
 	}
@@ -514,11 +511,11 @@ public class FarmingRecipeProvider extends RecipeProvider {
 		TagKey<Item> itemTag = createTag(ingredientTag);
 		Identifier id = EnhancedFarming.modLoc(BuiltInRegistries.ITEM.getKey(outputItem).getPath()).withPrefix("cooking/");
 
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(tagSet(itemTag)), RecipeCategory.FOOD, CookingBookCategory.FOOD, outputItem, 0.35F, 200)
+		SimpleCookingRecipeBuilder.smelting(tag(itemTag), RecipeCategory.FOOD, CookingBookCategory.FOOD, outputItem, 0.35F, 200)
 				.unlockedBy("has_item", has(itemTag))
 				.save(output, id.toString());
 
-		SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(tagSet(itemTag)), RecipeCategory.FOOD, outputItem, 0.35F, 600)
+		SimpleCookingRecipeBuilder.campfireCooking(tag(itemTag), RecipeCategory.FOOD, outputItem, 0.35F, 600)
 				.unlockedBy("has_item", has(itemTag))
 				.save(output, id.withSuffix("_from_campfire").toString());
 	}
@@ -783,25 +780,5 @@ public class FarmingRecipeProvider extends RecipeProvider {
 
 	private static TagKey<Item> createCTag(String path) {
 		return ItemTags.create(Identifier.fromNamespaceAndPath("c", path));
-	}
-
-	private HolderSet<Item> tagSet(TagKey<Item> tagKey) {
-		return this.registries.lookupOrThrow(Registries.ITEM).getOrThrow(tagKey);
-	}
-
-	public static class Runner extends RecipeProvider.Runner {
-		public Runner(PackOutput output, CompletableFuture<Provider> completableFuture) {
-			super(output, completableFuture);
-		}
-
-		@Override
-		protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput) {
-			return new FarmingRecipeProvider(provider, recipeOutput);
-		}
-
-		@Override
-		public String getName() {
-			return "Enhanced Farming Recipes";
-		}
 	}
 }

@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:chickenburger"
+        "recipes": "enhancedfarming:chickenburger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

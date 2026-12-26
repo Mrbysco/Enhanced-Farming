@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:soup/tomato_soup"
+        "recipes": "enhancedfarming:soup/tomato_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

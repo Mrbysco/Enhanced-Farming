@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:soup/cucumber_soup"
+        "recipes": "enhancedfarming:soup/cucumber_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

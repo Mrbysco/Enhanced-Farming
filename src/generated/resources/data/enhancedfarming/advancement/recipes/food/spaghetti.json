@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:spaghetti"
+        "recipes": "enhancedfarming:spaghetti"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

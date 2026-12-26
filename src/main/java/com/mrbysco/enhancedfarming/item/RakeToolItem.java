@@ -56,7 +56,7 @@ public class RakeToolItem extends Item {
 		BlockState modifiedState = blockstate.getToolModifiedState(context, FarmingActions.RAKE_GATHER, false);
 		BlockState finalState = null;
 		if (modifiedState != null && level.isEmptyBlock(blockpos.above())) {
-			level.playSound(player, blockpos, SoundEvents.HOE_TILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+			level.playSound(player, blockpos, SoundEvents.HOE_TILL.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
 			finalState = modifiedState;
 		}
 

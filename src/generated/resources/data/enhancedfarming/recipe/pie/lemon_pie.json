@@ -2,6 +2,7 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "#c:flour/wheat",
+    "#c:foods/fruits/lemon",
     "#c:sugar",
     "#c:eggs"
   ],

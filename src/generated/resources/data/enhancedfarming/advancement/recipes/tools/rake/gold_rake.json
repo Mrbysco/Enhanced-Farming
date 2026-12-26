@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:rake/gold_rake"
+        "recipes": "enhancedfarming:rake/gold_rake"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

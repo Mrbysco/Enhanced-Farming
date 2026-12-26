@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:rake/stone_rake"
+        "recipes": "enhancedfarming:rake/stone_rake"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:guac_and_chips"
+        "recipes": "enhancedfarming:guac_and_chips"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

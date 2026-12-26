@@ -1,7 +1,5 @@
 package com.mrbysco.enhancedfarming.block;
 
-import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.mrbysco.enhancedfarming.config.FarmingConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -11,6 +9,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
@@ -24,9 +23,6 @@ import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.event.level.BlockGrowFeatureEvent;
 
 public class GrowableSaplingBlock extends VegetationBlock implements BonemealableBlock {
-	public static final MapCodec<GrowableSaplingBlock> CODEC = RecordCodecBuilder.mapCodec((instance) ->
-			instance.group(TreeGrower.CODEC.fieldOf("tree").forGetter((saplingBlock) -> saplingBlock.treeGrower),
-					propertiesCodec()).apply(instance, GrowableSaplingBlock::new));
 	public static final IntegerProperty STAGE = IntegerProperty.create("stage", 0, 4);
 
 	private static final VoxelShape[] SHAPE_BY_STAGE = new VoxelShape[]{
@@ -41,11 +37,6 @@ public class GrowableSaplingBlock extends VegetationBlock implements Bonemealabl
 		super(properties);
 		this.treeGrower = tree;
 		this.registerDefaultState(this.stateDefinition.any().setValue(STAGE, Integer.valueOf(0)));
-	}
-
-	@Override
-	public MapCodec<GrowableSaplingBlock> codec() {
-		return CODEC;
 	}
 
 	public IntegerProperty getStageProperty() {
@@ -88,12 +79,12 @@ public class GrowableSaplingBlock extends VegetationBlock implements Bonemealabl
 	}
 
 	@Override
-	public boolean isValidBonemealTarget(LevelReader reader, BlockPos pos, BlockState state) {
+	public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
 		return true;
 	}
 
 	@Override
-	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state) {
+	public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		return (double) level.getRandom().nextFloat() < 0.45D;
 	}
 
@@ -101,7 +92,7 @@ public class GrowableSaplingBlock extends VegetationBlock implements Bonemealabl
 		return Mth.nextInt(level.getRandom(), 2, 5) / 4;
 	}
 
-	public void performBonemeal(ServerLevel serverLevel, RandomSource random, BlockPos pos, BlockState state) {
+	public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
 		if (!isMature(state)) {
 			int i;
 			int j = this.getMatureStage();
@@ -109,7 +100,7 @@ public class GrowableSaplingBlock extends VegetationBlock implements Bonemealabl
 			if (FarmingConfig.COMMON.instantGrow.get()) {
 				i = getMatureStage();
 			} else {
-				i = this.getStage(state) + this.getBonemealAgeIncrease(serverLevel);
+				i = this.getStage(state) + this.getBonemealAgeIncrease(level);
 			}
 
 			if (i > j) {
@@ -117,12 +108,12 @@ public class GrowableSaplingBlock extends VegetationBlock implements Bonemealabl
 			}
 
 			if (FarmingConfig.COMMON.instantGrow.get()) {
-				serverLevel.setBlock(pos, state.setValue(STAGE, getMatureStage()), 4);
+				level.setBlock(pos, state.setValue(STAGE, getMatureStage()), 4);
 			} else {
-				serverLevel.setBlock(pos, state.setValue(STAGE, i), 4);
+				level.setBlock(pos, state.setValue(STAGE, i), 4);
 			}
 		} else {
-			this.advanceTree(serverLevel, pos, state, random);
+			this.advanceTree(level, pos, state, random);
 		}
 	}
 

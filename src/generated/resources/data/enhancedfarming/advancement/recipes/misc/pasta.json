@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:pasta"
+        "recipes": "enhancedfarming:pasta"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

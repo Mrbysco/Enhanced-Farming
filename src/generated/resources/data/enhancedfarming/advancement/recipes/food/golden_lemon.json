@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:golden_lemon"
+        "recipes": "enhancedfarming:golden_lemon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

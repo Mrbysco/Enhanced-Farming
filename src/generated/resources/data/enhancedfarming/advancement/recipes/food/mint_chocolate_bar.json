@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:mint_chocolate_bar"
+        "recipes": "enhancedfarming:mint_chocolate_bar"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

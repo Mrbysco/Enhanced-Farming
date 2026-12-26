@@ -18,7 +18,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:seed/lettuce_seeds"
+        "recipes": "enhancedfarming:seed/lettuce_seeds"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:mint_tea"
+        "recipes": "enhancedfarming:mint_tea"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

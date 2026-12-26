@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:dough_with_bucket"
+        "recipes": "enhancedfarming:dough_with_bucket"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:fish_and_chips_alt"
+        "recipes": "enhancedfarming:fish_and_chips_alt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

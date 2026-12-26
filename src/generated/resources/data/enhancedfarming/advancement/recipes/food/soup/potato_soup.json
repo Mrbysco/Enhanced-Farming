@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:soup/potato_soup"
+        "recipes": "enhancedfarming:soup/potato_soup"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

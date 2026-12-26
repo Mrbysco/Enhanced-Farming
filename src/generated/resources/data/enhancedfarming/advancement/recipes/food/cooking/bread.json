@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cooking/bread"
+        "recipes": "enhancedfarming:cooking/bread"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

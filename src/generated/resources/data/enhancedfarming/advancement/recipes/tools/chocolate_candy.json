@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:chocolate_candy"
+        "recipes": "enhancedfarming:chocolate_candy"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

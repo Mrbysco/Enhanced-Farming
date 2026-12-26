@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cheeseburger"
+        "recipes": "enhancedfarming:cheeseburger"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

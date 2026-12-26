@@ -7,7 +7,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 public class FarmingTreePlacements {
@@ -28,27 +28,27 @@ public class FarmingTreePlacements {
 	}
 
 	public static void bootstrap(BootstrapContext<PlacedFeature> context) {
-		HolderGetter<ConfiguredFeature<?, ?>> holdergetter = context.lookup(Registries.CONFIGURED_FEATURE);
+		HolderGetter<Feature> configuredFeatures = context.lookup(Registries.FEATURE);
 
-		PlacementUtils.register(context, APPLE_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.APPLE_BEES_002),
+		PlacementUtils.register(context, APPLE_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.APPLE_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.APPLE_SAPLING.get()));
-		PlacementUtils.register(context, FANCY_APPLE_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.FANCY_APPLE_BEES_002),
+		PlacementUtils.register(context, FANCY_APPLE_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.FANCY_APPLE_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.APPLE_SAPLING.get()));
-		PlacementUtils.register(context, LEMON_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.LEMON_BEES_002),
+		PlacementUtils.register(context, LEMON_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.LEMON_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.LEMON_SAPLING.get()));
-		PlacementUtils.register(context, FANCY_LEMON_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.FANCY_LEMON_BEES_002),
+		PlacementUtils.register(context, FANCY_LEMON_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.FANCY_LEMON_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.LEMON_SAPLING.get()));
-		PlacementUtils.register(context, ORANGE_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.ORANGE_BEES_002),
+		PlacementUtils.register(context, ORANGE_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.ORANGE_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.ORANGE_SAPLING.get()));
-		PlacementUtils.register(context, FANCY_ORANGE_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.FANCY_ORANGE_BEES_002),
+		PlacementUtils.register(context, FANCY_ORANGE_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.FANCY_ORANGE_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.ORANGE_SAPLING.get()));
-		PlacementUtils.register(context, CHERRY_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.CHERRY_BEES_002),
+		PlacementUtils.register(context, CHERRY_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.CHERRY_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.CHERRY_SAPLING.get()));
-		PlacementUtils.register(context, FANCY_CHERRY_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.FANCY_CHERRY_BEES_002),
+		PlacementUtils.register(context, FANCY_CHERRY_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.FANCY_CHERRY_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.CHERRY_SAPLING.get()));
-		PlacementUtils.register(context, PEAR_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.PEAR_BEES_002),
+		PlacementUtils.register(context, PEAR_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.PEAR_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.PEAR_SAPLING.get()));
-		PlacementUtils.register(context, FANCY_PEAR_BEES_002, holdergetter.getOrThrow(FarmingFeatureConfigs.FANCY_PEAR_BEES_002),
+		PlacementUtils.register(context, FANCY_PEAR_BEES_002, configuredFeatures.getOrThrow(FarmingFeatureConfigs.FANCY_PEAR_BEES_002),
 				PlacementUtils.filteredByBlockSurvival(FarmingRegistry.PEAR_SAPLING.get()));
 	}
 }

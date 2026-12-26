@@ -44,7 +44,7 @@ public class FarmingItemTagProvider extends ItemTagsProvider {
 
 	@Override
 	public void addTags(HolderLookup.Provider lookupProvider) {
-		this.tag(FarmingTags.HOT_ITEMS).add(FarmingRegistry.HOT_WATER.getKey(), FarmingRegistry.HOT_CHOCOLATE_BOTTLE.getKey(), FarmingRegistry.MINT_TEA.getKey());
+		this.tag(FarmingTags.HOT_ITEMS).add(FarmingRegistry.HOT_WATER.key(), FarmingRegistry.HOT_CHOCOLATE_BOTTLE.key(), FarmingRegistry.MINT_TEA.key());
 
 		addCrop(FarmingRegistry.AUBERGINE, FarmingRegistry.AUBERGINE_SEEDS, VEGETABLES);
 		addCrop(FarmingRegistry.CORN, FarmingRegistry.CORN_SEEDS, VEGETABLES);
@@ -79,9 +79,9 @@ public class FarmingItemTagProvider extends ItemTagsProvider {
 		addRegular(SALT, FarmingRegistry.SALT.get());
 
 		this.tag(Tags.Items.FOODS_SOUP).add(
-				FarmingRegistry.CARROT_SOUP.getKey(), FarmingRegistry.CHICKEN_NOODLE_SOUP.getKey(),
-				FarmingRegistry.CORN_SOUP.getKey(), FarmingRegistry.CUCUMBER_SOUP.getKey(), FarmingRegistry.ONION_SOUP.getKey(),
-				FarmingRegistry.POTATO_SOUP.getKey(), FarmingRegistry.TOMATO_SOUP.getKey());
+				FarmingRegistry.CARROT_SOUP.key(), FarmingRegistry.CHICKEN_NOODLE_SOUP.key(),
+				FarmingRegistry.CORN_SOUP.key(), FarmingRegistry.CUCUMBER_SOUP.key(), FarmingRegistry.ONION_SOUP.key(),
+				FarmingRegistry.POTATO_SOUP.key(), FarmingRegistry.TOMATO_SOUP.key());
 
 	}
 
@@ -127,12 +127,12 @@ public class FarmingItemTagProvider extends ItemTagsProvider {
 		TagKey<Item> mainFoodTag = createCommonTag(foodType);
 		TagKey<Item> foodTypeTag = createCommonTag(foodType + "/" + cropName);
 		this.tag(cropTag).add(crop.get().builtInRegistryHolder().key());
-		this.tag(foodTypeTag).add(crop.getKey());
+		this.tag(foodTypeTag).add(crop.key());
 		this.tag(mainFoodTag).addTag(foodTypeTag);
 		this.tag(Tags.Items.CROPS).addTag(cropTag);
 		if (seed != null) {
 			TagKey<Item> seedTag = createCommonTag("seeds/" + cropName);
-			this.tag(seedTag).add(seed.getKey());
+			this.tag(seedTag).add(seed.key());
 			this.tag(Tags.Items.SEEDS).addTag(seedTag);
 		}
 	}

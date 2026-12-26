@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:raw_fries"
+        "recipes": "enhancedfarming:raw_fries"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

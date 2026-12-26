@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cheese"
+        "recipes": "enhancedfarming:cheese"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

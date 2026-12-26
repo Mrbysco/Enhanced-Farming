@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sandwich/egg_sandwich_alt"
+        "recipes": "enhancedfarming:sandwich/egg_sandwich_alt"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

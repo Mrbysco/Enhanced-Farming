@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cutting_board"
+        "recipes": "enhancedfarming:cutting_board"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:salad/fruit_salad"
+        "recipes": "enhancedfarming:salad/fruit_salad"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

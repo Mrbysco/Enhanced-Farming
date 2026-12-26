@@ -53,7 +53,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:potato_chips"
+        "recipes": "enhancedfarming:potato_chips"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

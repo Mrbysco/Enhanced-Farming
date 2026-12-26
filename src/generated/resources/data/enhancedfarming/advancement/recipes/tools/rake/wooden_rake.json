@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:rake/wooden_rake"
+        "recipes": "enhancedfarming:rake/wooden_rake"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

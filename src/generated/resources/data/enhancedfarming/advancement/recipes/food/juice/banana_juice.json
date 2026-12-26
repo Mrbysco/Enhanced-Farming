@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:juice/banana_juice"
+        "recipes": "enhancedfarming:juice/banana_juice"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

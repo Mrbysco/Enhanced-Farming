@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:scarecrow"
+        "recipes": "enhancedfarming:scarecrow"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

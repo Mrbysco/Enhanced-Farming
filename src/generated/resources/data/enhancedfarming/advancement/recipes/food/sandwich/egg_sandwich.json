@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sandwich/egg_sandwich"
+        "recipes": "enhancedfarming:sandwich/egg_sandwich"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

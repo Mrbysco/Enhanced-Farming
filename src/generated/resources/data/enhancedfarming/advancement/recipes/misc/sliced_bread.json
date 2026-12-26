@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sliced_bread"
+        "recipes": "enhancedfarming:sliced_bread"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

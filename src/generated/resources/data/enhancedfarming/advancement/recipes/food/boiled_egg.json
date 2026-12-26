@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:boiled_egg"
+        "recipes": "enhancedfarming:boiled_egg"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

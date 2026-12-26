@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sandwich/jc_sandwich"
+        "recipes": "enhancedfarming:sandwich/jc_sandwich"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

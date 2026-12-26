@@ -23,19 +23,19 @@ public class FarmingBlockTagProvider extends BlockTagsProvider {
 				Blocks.PODZOL.builtInRegistryHolder().key(), Blocks.GRASS_BLOCK.builtInRegistryHolder().key(), Blocks.MYCELIUM.builtInRegistryHolder().key()
 		);
 
-		this.tag(BlockTags.CROPS).add(FarmingRegistry.MINT_CROP.getKey(), FarmingRegistry.NETHER_FLOWER_CROP.getKey(),
-				FarmingRegistry.TOMATO_CROP.getKey(), FarmingRegistry.CUCUMBER_CROP.getKey(), FarmingRegistry.AUBERGINE_CROP.getKey(),
-				FarmingRegistry.GRAPE_CROP.getKey(), FarmingRegistry.PINEAPPLE_CROP.getKey(), FarmingRegistry.CORN_CROP.getKey(),
-				FarmingRegistry.ONION_CROP.getKey(), FarmingRegistry.GARLIC_CROP.getKey(), FarmingRegistry.LETTUCE_CROP.getKey());
-		this.tag(BlockItemTags.SAPLINGS.block()).add(FarmingRegistry.APPLE_SAPLING.getKey(), FarmingRegistry.LEMON_SAPLING.getKey(),
-				FarmingRegistry.ORANGE_SAPLING.getKey(), FarmingRegistry.CHERRY_SAPLING.getKey(), FarmingRegistry.PEAR_SAPLING.getKey(),
-				FarmingRegistry.BANANA_SAPLING.getKey(), FarmingRegistry.AVOCADO_SAPLING.getKey(), FarmingRegistry.MANGO_SAPLING.getKey(),
-				FarmingRegistry.OLIVE_SAPLING.getKey()
+		this.tag(BlockTags.CROPS).add(FarmingRegistry.MINT_CROP.key(), FarmingRegistry.NETHER_FLOWER_CROP.key(),
+				FarmingRegistry.TOMATO_CROP.key(), FarmingRegistry.CUCUMBER_CROP.key(), FarmingRegistry.AUBERGINE_CROP.key(),
+				FarmingRegistry.GRAPE_CROP.key(), FarmingRegistry.PINEAPPLE_CROP.key(), FarmingRegistry.CORN_CROP.key(),
+				FarmingRegistry.ONION_CROP.key(), FarmingRegistry.GARLIC_CROP.key(), FarmingRegistry.LETTUCE_CROP.key());
+		this.tag(BlockItemTags.SAPLINGS.block()).add(FarmingRegistry.APPLE_SAPLING.key(), FarmingRegistry.LEMON_SAPLING.key(),
+				FarmingRegistry.ORANGE_SAPLING.key(), FarmingRegistry.CHERRY_SAPLING.key(), FarmingRegistry.PEAR_SAPLING.key(),
+				FarmingRegistry.BANANA_SAPLING.key(), FarmingRegistry.AVOCADO_SAPLING.key(), FarmingRegistry.MANGO_SAPLING.key(),
+				FarmingRegistry.OLIVE_SAPLING.key()
 		);
-		this.tag(BlockTags.LEAVES).add(FarmingRegistry.APPLE_LEAVES.getKey(), FarmingRegistry.LEMON_LEAVES.getKey(),
-				FarmingRegistry.ORANGE_LEAVES.getKey(), FarmingRegistry.CHERRY_LEAVES.getKey(), FarmingRegistry.PEAR_LEAVES.getKey(),
-				FarmingRegistry.BANANA_LEAVES.getKey(), FarmingRegistry.AVOCADO_LEAVES.getKey(), FarmingRegistry.MANGO_LEAVES.getKey(),
-				FarmingRegistry.OLIVE_LEAVES.getKey()
+		this.tag(BlockTags.LEAVES).add(FarmingRegistry.APPLE_LEAVES.key(), FarmingRegistry.LEMON_LEAVES.key(),
+				FarmingRegistry.ORANGE_LEAVES.key(), FarmingRegistry.CHERRY_LEAVES.key(), FarmingRegistry.PEAR_LEAVES.key(),
+				FarmingRegistry.BANANA_LEAVES.key(), FarmingRegistry.AVOCADO_LEAVES.key(), FarmingRegistry.MANGO_LEAVES.key(),
+				FarmingRegistry.OLIVE_LEAVES.key()
 		);
 
 

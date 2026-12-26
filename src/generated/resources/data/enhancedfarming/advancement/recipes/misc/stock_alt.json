@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:stock_alt"
+        "recipes": "enhancedfarming:stock_alt"
       },
       "trigger": "minecraft:recipe_unlocked"
     },

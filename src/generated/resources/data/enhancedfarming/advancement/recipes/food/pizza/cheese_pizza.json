@@ -43,7 +43,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:pizza/cheese_pizza"
+        "recipes": "enhancedfarming:pizza/cheese_pizza"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

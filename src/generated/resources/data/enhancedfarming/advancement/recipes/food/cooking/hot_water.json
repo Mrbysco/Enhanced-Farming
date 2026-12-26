@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:cooking/hot_water"
+        "recipes": "enhancedfarming:cooking/hot_water"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

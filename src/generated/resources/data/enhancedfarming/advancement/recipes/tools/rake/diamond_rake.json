@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:rake/diamond_rake"
+        "recipes": "enhancedfarming:rake/diamond_rake"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -39,12 +39,7 @@
       "type": "minecraft:block_predicate_filter",
       "predicate": {
         "type": "minecraft:would_survive",
-        "state": {
-          "Name": "enhancedfarming:banana_sapling",
-          "Properties": {
-            "stage": "0"
-          }
-        }
+        "state": "enhancedfarming:banana_sapling"
       }
     },
     {

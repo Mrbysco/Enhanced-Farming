@@ -33,7 +33,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:smoothie/smoothie_lemon"
+        "recipes": "enhancedfarming:smoothie/smoothie_lemon"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

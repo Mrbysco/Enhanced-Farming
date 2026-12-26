@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sapling/lemon_sapling"
+        "recipes": "enhancedfarming:sapling/lemon_sapling"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:mortar_and_pestle"
+        "recipes": "enhancedfarming:mortar_and_pestle"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

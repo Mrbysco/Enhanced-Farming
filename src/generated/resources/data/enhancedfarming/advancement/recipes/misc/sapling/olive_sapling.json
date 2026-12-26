@@ -28,7 +28,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:sapling/olive_sapling"
+        "recipes": "enhancedfarming:sapling/olive_sapling"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

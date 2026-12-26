@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "enhancedfarming:flour"
+        "recipes": "enhancedfarming:flour"
       },
       "trigger": "minecraft:recipe_unlocked"
     },
